@@ -3,101 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PS NAVEGADOR</title>
+    <title>PS NAVEGADOR | Oficial</title>
     <style>
-        body {
-            background-color: #1a1a1a;
-            color: white;
-            font-family: 'Arial Black', sans-serif;
-            display: flex;
-            flex-direction: column;
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        
+        body { 
+            background: #000; 
+            color: white; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        /* BARRA SUPERIOR */
+        .header { 
+            background: #1a1a1a; 
+            padding: 15px; 
+            display: flex; 
+            gap: 10px; 
+            border-bottom: 2px solid #333; 
             align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
         }
 
-        /* Estilo do Título PS NAVEGADOR */
-        h1 {
-            font-size: 45px;
-            margin-bottom: 30px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        .mini-logo { font-weight: 900; font-size: 22px; cursor: pointer; white-space: nowrap; }
+
+        input { 
+            flex: 1; 
+            background: #333; 
+            border: 2px solid #444; 
+            padding: 12px; 
+            border-radius: 10px; 
+            color: white; 
+            outline: none; 
+            font-size: 16px;
         }
 
+        input:focus { border-color: #4285F4; }
+
+        /* CORES DO NOME */
         .c-azul { color: #4285F4; }
         .c-verm { color: #EA4335; }
-        .c-ama { color: #FBBC05; }
+        .c-ama  { color: #FBBC05; }
         .c-verd { color: #34A853; }
 
-        .search-container {
-            width: 85%;
-            max-width: 500px;
+        /* ÁREA PRINCIPAL */
+        .view { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            background: radial-gradient(circle, #1a1a1a 0%, #000 100%); 
+            text-align: center;
         }
 
-        input {
-            width: 100%;
-            padding: 15px 25px;
-            border-radius: 50px;
-            border: 2px solid #333;
-            background-color: #2b2b2b;
-            color: white;
-            font-size: 18px;
-            outline: none;
-            transition: 0.3s;
-            box-sizing: border-box;
+        /* ESTE É O AJUSTE PARA FICAR NA MESMA LINHA */
+        .main-title {
+            font-size: clamp(24px, 8vw, 50px); /* Ajusta o tamanho da fonte conforme a tela */
+            font-weight: 900;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+            white-space: nowrap; /* FORÇA A FICAR EM UMA LINHA SÓ */
+            display: block;
         }
 
-        input:focus {
-            border-color: #4285F4;
-            box-shadow: 0 0 10px rgba(66, 133, 244, 0.5);
-        }
-
-        button {
-            width: 100%;
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 50px;
-            border: none;
-            background: linear-gradient(45deg, #4285F4, #34A853);
-            color: white;
-            font-weight: bold;
-            font-size: 18px;
-            cursor: pointer;
+        .btn-start { 
+            background: #4285F4; 
+            color: white; 
+            border: none; 
+            padding: 18px 45px; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            font-size: 18px; 
+            cursor: pointer; 
             text-transform: uppercase;
+            transition: 0.3s;
+            box-shadow: 0 8px 15px rgba(66, 133, 244, 0.3);
         }
 
-        button:active {
-            transform: scale(0.95);
-        }
+        .btn-start:active { transform: scale(0.95); }
+
+        .footer-text { margin-top: 25px; color: #555; font-size: 12px; }
     </style>
 </head>
 <body>
 
-    <h1>
-        <span class="c-azul">P</span><span class="c-verm">S</span> 
-        <span class="c-ama">N</span><span class="c-azul">A</span><span class="c-verd">V</span><span class="c-verm">E</span><span class="c-ama">G</span><span class="c-azul">A</span><span class="c-verd">D</span><span class="c-verm">O</span><span class="c-ama">R</span>
-    </h1>
+    <div class="header">
+        <div class="mini-logo" onclick="location.reload()">
+            <span class="c-azul">P</span><span class="c-verm">S</span>
+        </div>
+        <input type="text" id="urlInput" placeholder="Busque no Google ou digite um site...">
+    </div>
 
-    <div class="search-container">
-        <input type="text" id="campoBusca" placeholder="Pesquisar..." autocomplete="off">
-        <button onclick="fazerBusca()">Buscar Agora</button>
+    <div class="view">
+        <h1 class="main-title">
+            <span class="c-azul">P</span><span class="c-verm">S</span> 
+            <span>&nbsp;</span>
+            <span class="c-ama">N</span><span class="c-azul">A</span><span class="c-verd">V</span><span class="c-verm">E</span><span class="c-ama">G</span><span class="c-azul">A</span><span class="c-verd">D</span><span class="c-verm">O</span><span class="c-ama">R</span>
+        </h1>
+        
+        <button class="btn-start" onclick="iniciarNavegacao()">Navegar Agora</button>
+
+        <div class="footer-text">
+            PS NAVEGADOR V3.1 | Profissional
+        </div>
     </div>
 
     <script>
-        function fazerBusca() {
-            const texto = document.getElementById('campoBusca').value;
-            if (texto.trim() !== "") {
-                const url = "https://www.google.com/search?q=" + encodeURIComponent(texto);
-                // Abre em nova aba para garantir que funcione no Spck
-                window.open(url, '_blank');
+        function iniciarNavegacao() {
+            let busca = document.getElementById('urlInput').value.trim();
+            if(!busca) { alert("Por favor, digite um site ou busca!"); return; }
+
+            let urlFinal = "";
+            if(busca.includes('.') && !busca.includes(' ')) {
+                urlFinal = busca.startsWith('http') ? busca : 'https://' + busca;
+            } else {
+                urlFinal = 'https://www.google.com/search?q=' + encodeURIComponent(busca);
             }
+            window.location.href = urlFinal;
         }
 
-        // Enter no teclado
-        document.getElementById('campoBusca').addEventListener("keypress", function(e) {
-            if (e.key === "Enter") fazerBusca();
+        document.getElementById('urlInput').addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') iniciarNavegacao();
         });
     </script>
-
 </body>
 </html>
