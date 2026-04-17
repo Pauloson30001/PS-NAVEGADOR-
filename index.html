@@ -18,24 +18,42 @@
         /* BARRA SUPERIOR */
         .header { 
             background: #1a1a1a; 
-            padding: 15px; 
+            padding: 10px 15px; 
             display: flex; 
-            gap: 10px; 
+            gap: 12px; 
             border-bottom: 2px solid #333; 
             align-items: center;
         }
 
-        .mini-logo { font-weight: 900; font-size: 22px; cursor: pointer; white-space: nowrap; }
+        .mini-logo { font-weight: 900; font-size: 20px; cursor: pointer; white-space: nowrap; }
+
+        /* BOTÃO VOLTAR */
+        .btn-voltar {
+            background: #333;
+            border: 1px solid #444;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-voltar:hover {
+            background: #444;
+            border-color: #4285F4;
+        }
 
         input { 
             flex: 1; 
-            background: #333; 
-            border: 2px solid #444; 
-            padding: 12px; 
-            border-radius: 10px; 
+            background: #222; 
+            border: 1px solid #444; 
+            padding: 10px 15px; 
+            border-radius: 20px; 
             color: white; 
             outline: none; 
-            font-size: 16px;
+            font-size: 14px;
         }
 
         input:focus { border-color: #4285F4; }
@@ -55,15 +73,15 @@
             justify-content: center; 
             background: radial-gradient(circle, #1a1a1a 0%, #000 100%); 
             text-align: center;
+            padding: 20px;
         }
 
-        /* ESTE É O AJUSTE PARA FICAR NA MESMA LINHA */
         .main-title {
-            font-size: clamp(24px, 8vw, 50px); /* Ajusta o tamanho da fonte conforme a tela */
+            font-size: clamp(24px, 8vw, 50px); 
             font-weight: 900;
             margin-bottom: 40px;
             letter-spacing: -1px;
-            white-space: nowrap; /* FORÇA A FICAR EM UMA LINHA SÓ */
+            white-space: nowrap; 
             display: block;
         }
 
@@ -92,7 +110,10 @@
         <div class="mini-logo" onclick="location.reload()">
             <span class="c-azul">P</span><span class="c-verm">S</span>
         </div>
-        <input type="text" id="urlInput" placeholder="Busque no Google ou digite um site...">
+        
+        <button class="btn-voltar" onclick="location.reload()">❮ Voltar</button>
+
+        <input type="text" id="urlInput" placeholder="Busque ou digite um site...">
     </div>
 
     <div class="view">
@@ -105,7 +126,7 @@
         <button class="btn-start" onclick="iniciarNavegacao()">Navegar Agora</button>
 
         <div class="footer-text">
-            PS NAVEGADOR V3.1 | Profissional
+            PS NAVEGADOR V3.2 | Profissional
         </div>
     </div>
 
